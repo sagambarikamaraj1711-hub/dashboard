@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Dashboard Generator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f6fa;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: gray;
+    margin-bottom: 20px;
+}
+
+/* Tabs */
+.tabs {
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+    background: #eee;
+}
+
+.tab.active {
+    background: black;
+    color: white;
+}
+
+/* Alerts */
+.alert {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.green {
+    background: #d4edda;
+}
+
+.yellow {
+    background: #fff3cd;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.growth {
+    color: green;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Dashboard Generator</h1>
+    <div class="subtitle">Automated insights from data pattern analysis</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab active">Executive</button>
+        <button class="tab">Analyst</button>
+        <button class="tab">Operations</button>
+    </div>
+
+    <!-- Alerts -->
+    <div class="alert green">Revenue up 21.8% vs last month</div>
+    <div class="alert yellow">Product C showing -3.2% decline</div>
+    <div class="alert green">Customer acquisition +27% in Q2</div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h4>Revenue</h4>
+            <h2>$67k</h2>
+            <div class="growth">+21.8% vs last month</div>
+        </div>
+
+        <div class="card">
+            <h4>Total Orders</h4>
+            <h2>1,695</h2>
+            <div>Last 6 months</div>
+        </div>
+
+        <div class="card">
+            <h4>Avg Order Value</h4>
+            <h2>$196</h2>
+            <div class="growth">+8.3%</div>
+        </div>
+
+        <div class="card">
+            <h4>Active Customers</h4>
+            <h2>298</h2>
+            <div class="growth">+27.4%</div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+<!-- Revenue Trend Chart -->
+<div class="card" style="margin-top:30px;">
+    <h3>Revenue Trend</h3>
+    <p style="color:gray;">6-month performance overview</p>
+    <canvas id="revenueChart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('revenueChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Revenue',
+            data: [45000, 52000, 48000, 61000, 55000, 68000],
+            fill: true,
+            tension: 0.4,
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+<div class="card" style="margin-top:30px;">
+    <h3>Top Products</h3>
+    <p class="sub">By revenue performance</p>
+
+    <div class="product-list">
+
+        <div class="product-item">
+            <span class="rank">1</span>
+            <span class="name">Product A</span>
+            <span class="growth positive">+12.5%</span>
+        </div>
+
+        <div class="product-item">
+            <span class="rank">2</span>
+            <span class="name">Product B</span>
+            <span class="growth positive">+9.2%</span>
+        </div>
+
+        <div class="product-item">
+            <span class="rank">3</span>
+            <span class="name">Product C</span>
+            <span class="growth negative">-3.2%</span>
+        </div>
+
+    </div>
+</div>
+<link rel="stylesheet" href="style.css">
